@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "Review & Rating Service API",
+    "description": "Collection for testing Review & Rating microservice endpoints",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Public - Get Product Reviews",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reviews/product/PROD001?pageNo=0&pageSize=10",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "product", "PROD001"],
+          "query": [
+            {
+              "key": "pageNo",
+              "value": "0"
+            },
+            {
+              "key": "pageSize",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Public - Get Review Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reviews/product/PROD001/summary",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "product", "PROD001", "summary"]
+        }
+      }
+    },
+    {
+      "name": "Public - Get Single Review",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reviews/550e8400-e29b-41d4-a716-446655440000",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "550e8400-e29b-41d4-a716-446655440000"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Create Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"PROD001\",\n  \"orderId\": \"ORD001\",\n  \"rating\": 5,\n  \"title\": \"Excellent Product!\",\n  \"comment\": \"This product exceeded my expectations. Highly recommended for anyone looking for quality.\",\n  \"images\": [\n    \"https://example.com/image1.jpg\",\n    \"https://example.com/image2.jpg\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/reviews",
+          "host": ["{{base_url}}"],
+          "path": ["reviews"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Get My Reviews",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reviews/user/me?pageNo=0&pageSize=10",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "user", "me"],
+          "query": [
+            {
+              "key": "pageNo",
+              "value": "0"
+            },
+            {
+              "key": "pageSize",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Auth - Update Review",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 4,\n  \"title\": \"Good Product\",\n  \"comment\": \"Updated review with new thoughts\",\n  \"images\": []\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/reviews/550e8400-e29b-41d4-a716-446655440000",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "550e8400-e29b-41d4-a716-446655440000"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Delete Review",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reviews/550e8400-e29b-41d4-a716-446655440000",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "550e8400-e29b-41d4-a716-446655440000"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Vote Helpful",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"helpful\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/reviews/550e8400-e29b-41d4-a716-446655440000/vote",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "550e8400-e29b-41d4-a716-446655440000", "vote"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Vote Unhelpful",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"helpful\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/reviews/550e8400-e29b-41d4-a716-446655440000/vote",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "550e8400-e29b-41d4-a716-446655440000", "vote"]
+        }
+      }
+    },
+    {
+      "name": "Admin - Approve Review",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reviews/550e8400-e29b-41d4-a716-446655440000/moderate?approved=true",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "550e8400-e29b-41d4-a716-446655440000", "moderate"],
+          "query": [
+            {
+              "key": "approved",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin - Reject Review",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reviews/550e8400-e29b-41d4-a716-446655440000/moderate?approved=false",
+          "host": ["{{base_url}}"],
+          "path": ["reviews", "550e8400-e29b-41d4-a716-446655440000", "moderate"],
+          "query": [
+            {
+              "key": "approved",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8086/api",
+      "type": "string"
+    },
+    {
+      "key": "bearer_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
+
